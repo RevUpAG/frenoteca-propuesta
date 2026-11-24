@@ -8,14 +8,14 @@ GUIAS = [
     dict(
         slug="cada-cuanto-cambiar-pastillas-de-freno",
         titulo="¿Cada cuánto se cambian las pastillas de freno?",
-        title="¿Cada cuánto se cambian las pastillas de freno? Km y señales",
-        desc="Cada cuánto se cambian las pastillas de freno: kilómetros de referencia, qué las desgasta más en Medellín, cómo revisarlas y señales para cambiarlas a tiempo.",
-        icon="pad", servicio="pastillas", fecha="2026-10-16", actualizado="2026-11-10", lectura=6,
+        title="¿Cada cuánto cambiar pastillas de freno? 30.000 a 50.000 km",
+        desc="Muchas pastillas de freno duran entre 30.000 y 50.000 km; con lomas y trancones, menos. Qué las gasta, cómo revisarlas y 4 señales para cambiarlas.",
+        icon="pad", servicio="pastillas", fecha="2026-10-16", actualizado="2026-11-24", lectura=6,
         resumen="Cuánto duran, qué las desgasta más en una ciudad de lomas como Medellín y cómo saber que llegó el momento.",
         cuerpo=[
             ("tip", "<strong>Respuesta corta:</strong> como referencia general, muchas pastillas de freno se cambian entre los 30.000 y los 50.000 km. En Medellín, por las lomas y el tráfico, pueden durar menos. Revísalas en cada mantenimiento y cámbialas cuando les queden alrededor de 3 mm de material o aparezcan las señales de desgaste."),
             ("p", "Las pastillas son la pieza del sistema de frenos que más rápido se desgasta: cada vez que frenas, se rozan contra el disco para detener el carro. No hay un número único de kilómetros para cambiarlas, pero sí señales claras que te avisan."),
-            ("h2", "¿Cuántos kilómetros duran?"),
+            ("h2", "¿Cuánto duran las pastillas de freno de un carro?"),
             ("p", "Como referencia general, muchas pastillas duran entre 30.000 y 50.000 km, pero el rango real depende del carro, del tipo de pastilla y sobre todo de cómo y por dónde manejas. Lo más seguro es revisarlas en cada mantenimiento y seguir lo que indica el manual de tu vehículo."),
             ("p", "Las pastillas delanteras suelen gastarse antes que las traseras, porque adelante se hace la mayor parte del frenado."),
             ("h2", "Qué las desgasta más rápido en Medellín"),

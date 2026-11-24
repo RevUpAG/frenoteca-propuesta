@@ -155,13 +155,40 @@ SERVICIOS = [
               ("¿Qué marcas de pastillas de freno manejan?", "Brembo, Bosch, Incolbestos, ATE e importadas, en referencias originales y homologadas para todo tipo de vehículo."),
               ("¿Venden las pastillas o también las instalan?", "Las dos cosas. Tenemos el repuesto y el taller que lo instala en un solo lugar, en la Carrera 50 # 39-87, Medellín."),
               ("¿Necesito cita para el cambio de pastillas?", "No. Atendemos en orden de llegada. Si quieres confirmar la referencia para tu carro antes de venir, escríbenos por WhatsApp con marca, modelo y año.")]),
-    dict(slug="discos", nombre="Discos de freno", msg="discos de freno", code="DIS", img="discos", icon="disc",
-         title="Discos de freno en Medellín | Frenos y discos",
+    dict(slug="discos", nombre="Discos de freno", msg="discos de freno", code="DIS", actualizado="2026-11-24", img="discos", icon="disc",
+         title="Discos de Freno en Medellín: Revisión y Cambio",
+         desc="Discos de freno en Medellín: medimos el espesor sin costo, rectificamos si el disco da y lo cambiamos si no. Brembo, Fremax y originales. Sin cita.",
          parrafo="<strong>Discos de freno en Medellín</strong>: medimos el espesor y el estado de tus discos y solo recomendamos cambiarlos cuando hace falta. Trabajamos discos nacionales, importados y de equipo original, con marcas como Brembo y Fremax. Lee también <a href=\"{s}guias/cuando-cambiar-discos-de-freno/\">¿rectificar o cambiar los discos?</a>",
          intro="Discos de freno nacionales, importados y de equipo original para todo tipo de vehículo, fabricados bajo altos estándares de calidad.",
          senales_t="¿Cuándo revisarlos?",
          senales=["Vibración en el timón o en el pedal al frenar", "Rayas o surcos visibles en el disco", "El vehículo se desvía al frenar"],
-         faq=[("¿Siempre se cambian junto con las pastillas?", "No necesariamente. Evaluamos el espesor y el estado del disco y recomendamos el cambio solo cuando es necesario.")]),
+         # Texto propio de la categoría: responde a «discos de freno» y «rectificar discos»
+         texto=[
+             ("h2", "Cambio de discos de freno en Medellín"),
+             ("p", "Los discos son las piezas redondas contra las que aprietan las pastillas para detener el carro. Duran más que las pastillas, pero también se desgastan. Antes de cambiar nada medimos su espesor y revisamos su estado, y te decimos si todavía sirven, si se pueden rectificar o si toca cambiarlos."),
+             ("h2", "¿Rectificar o cambiar los discos?"),
+             ("p", "Rectificar es pulir la superficie del disco para dejarla pareja. Solo es posible si al disco le queda grosor suficiente: cada disco tiene un espesor mínimo marcado por el fabricante."),
+             ("tabla", [["Qué encontramos", "Qué hacemos"],
+                        ["Superficie dispareja y espesor suficiente", "Se puede rectificar"],
+                        ["Espesor por debajo del mínimo del fabricante", "Se cambia"],
+                        ["Rayas o surcos profundos", "Se cambia"],
+                        ["Disco deformado que hace vibrar el pedal o el timón", "Se cambia"],
+                        ["Grietas o manchas azuladas por recalentamiento", "Se cambia"]]),
+             ("h2", "Señales de que los discos necesitan revisión"),
+             ("ul", ["Vibración en el timón o en el pedal al frenar.",
+                     "Rayas o surcos que se ven o se sienten en el disco.",
+                     "El carro se va hacia un lado al frenar.",
+                     "Ruido metálico: la pastilla puede haber llegado al metal y estar rayando el disco."]),
+             ("h2", "¿Los discos se cambian con las pastillas?"),
+             ("p", "No siempre. Si los discos tienen buen espesor y la superficie está pareja, basta con las <a href=\"{s}pastillas/\">pastillas</a>. Lo que sí va parejo es el eje: los discos se cambian de a dos, los de adelante o los de atrás, para que el carro frene igual de ambos lados."),
+             ("h2", "Discos nacionales, importados y de equipo original"),
+             ("p", "Trabajamos discos nacionales, importados y de equipo original, con marcas como Brembo y Fremax, y tenemos el repuesto y el taller en un solo lugar. También para <a href=\"{s}blindados/\">carros blindados</a>, donde el peso exige más a los discos. Conoce las <a href=\"{s}marcas/\">marcas que manejamos</a>."),
+             ("tip", "La <a href=\"{s}revision-de-frenos/\">revisión de frenos es sin costo</a> y sin cita: medimos tus discos y te decimos qué necesitan. Más detalle en la guía <a href=\"{s}guias/cuando-cambiar-discos-de-freno/\">¿rectificar o cambiar los discos de freno?</a>"),
+         ],
+         faq=[("¿Siempre se cambian junto con las pastillas?", "No necesariamente. Evaluamos el espesor y el estado del disco y recomendamos el cambio solo cuando es necesario."),
+              ("¿Los discos se cambian por pares?", "Sí, por eje: los dos de adelante o los dos de atrás, para que el frenado sea parejo."),
+              ("¿Rectifican discos de freno?", "Sí. Si el disco tiene espesor suficiente, se puede rectificar; si no, recomendamos cambiarlo por seguridad."),
+              ("¿Cuánto se demora el cambio de discos?", "En la mayoría de carros el cambio de discos queda listo el mismo día. Si hay que pedir un repuesto, te avisamos el tiempo desde la cotización.")]),
     dict(slug="campanas-y-zapatas", nombre="Campanas y zapatas", msg="campanas o zapatas de freno", code="CAM", img="campanas-y-zapatas", icon="drum",
          title="Campanas y zapatas de freno en Medellín",
          intro="Campanas y zapatas originales para vehículos livianos y pesados, fabricadas bajo altos estándares de calidad.",
@@ -893,7 +920,10 @@ if __name__ == "__main__":
     for g in GUIAS:
         escribir(f"guias--{g['slug']}.html" if WP else f"guias/{g['slug']}/index.html", guia(g))
     hoy = time.strftime("%Y-%m-%d")
-    urls = "".join(f"<url><loc>{BASE}{r}</loc><lastmod>{hoy}</lastmod></url>" for r in [""] + [f"{x['slug']}/" for x in TODOS] + ["guias/"] + [f"guias/{g['slug']}/" for g in GUIAS])
+    # lastmod = última vez que cambió el contenido: al editar una página, sube su «actualizado» (o BASE_LASTMOD si cambian todas)
+    BASE_LASTMOD = "2026-11-18"
+    fechas = [("", BASE_LASTMOD)] + [(f"{x['slug']}/", x.get("actualizado", BASE_LASTMOD)) for x in TODOS] + [("guias/", BASE_LASTMOD)] + [(f"guias/{g['slug']}/", max(g.get("actualizado", g["fecha"]), BASE_LASTMOD)) for g in GUIAS]
+    urls = "".join(f"<url><loc>{BASE}{r}</loc><lastmod>{d}</lastmod></url>" for r, d in fechas)
     escribir("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     if WP:
         sys.exit()  # en WordPress, robots.txt lo maneja WordPress/Yoast
