@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Frenoteca 2026
  * Description: Sitio nuevo de Frenoteca (inicio + páginas de servicio). Se enciende en Ajustes → Frenoteca 2026. Desactivar el plugin devuelve el sitio anterior.
- * Version: 1.3.0
+ * Version: 1.4.0
  * Author: Rev Up Agency Group
  * Requires PHP: 7.4
  */
@@ -15,6 +15,8 @@ const F26_REDIRECCIONES = [
     'campanas' => 'campanas-y-zapatas/', 'zapatas-de-frenos' => 'campanas-y-zapatas/',
     'cilindro-maestro' => 'cilindros/', 'cilindro-de-rueda' => 'cilindros/',
     'taller' => '#taller', 'quienes-somos' => '', 'contactenos' => '#cotizar', 'inicio' => '',
+    // Mapas del sitio de WordPress → el mapa del sitio nuevo
+    'sitemap.xml' => 'frenoteca-sitemap.xml', 'wp-sitemap.xml' => 'frenoteca-sitemap.xml',
 ];
 
 function f26_activo() {
@@ -115,6 +117,19 @@ add_action('template_redirect', function () {
     if ($ruta === '' && (!is_front_page() || is_search() || is_preview())) return; // /?s=, /?p=… siguen siendo de WordPress
     f26_servir($ruta, $previa);
 }, 0);
+
+// Restos del sitio anterior (videos de la plantilla, «Hola mundo», autor y categoría): 410 y fuera de Google.
+// Ahrefs los encontraba por wp-sitemap.xml como páginas huérfanas, sin H1 y con el título del tema.
+add_filter('wp_sitemaps_enabled', function ($on) { return f26_activo() ? false : $on; });
+add_action('template_redirect', function () {
+    if (!f26_activo() || is_admin()) return;
+    if (!(is_singular(['video', 'post']) || is_post_type_archive('video') || is_author() || is_category() || is_tag())) return;
+    status_header(410);
+    header('X-Robots-Tag: noindex');
+    header('Content-Type: text/html; charset=utf-8');
+    echo '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Página retirada | Frenoteca</title><h1>Esta página ya no existe</h1><p><a href="https://' . F26_HOST . '/">Ir a Frenoteca</a></p>';
+    exit;
+}, 1);
 
 // robots.txt anuncia el mapa del sitio nuevo (el sitemap_index.xml de Yoast responde 404)
 add_filter('robots_txt', function ($salida) {
