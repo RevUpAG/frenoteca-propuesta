@@ -25,7 +25,7 @@ CEL_HREF = "tel:+573128334755"
 EMAIL = "frenoteca@hotmail.com"
 DIR = "Carrera 50 # 39-87, Medellín, Antioquia"
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote("Frenoteca S.A.S Carrera 50 39-87 Medellín")
-WAZE = "https://waze.com/ul?ll=6.240469,-75.571513&navigate=yes"
+WAZE = "https://www.waze.com/ul?ll=6.240469,-75.571513&navigate=yes"
 RESENAS = MAPS
 MAPA_EMBED = ("https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1983.0881946436834!2d-75.571513!3d6.240469"
               "!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x447979612f651610!2sFRENOTECA%20S.A.S!5e0!3m2!1ses!2sco!4v1599831261457!5m2!1ses!2sco")
@@ -553,6 +553,16 @@ def ld_faq(items):
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in items]}) if items else ""
 
 
+TEL_LD = "+57 604 448 2194"
+DIRECCION_LD = {"@type": "PostalAddress", "streetAddress": "Carrera 50 # 39-87", "addressLocality": "Medellín",
+                "addressRegion": "Antioquia", "addressCountry": "CO"}
+
+
+def negocio_ref():
+    """Referencia a #negocio en Service/BlogPosting: con dirección y teléfono, o Google la marca como LocalBusiness incompleto."""
+    return {"@id": BASE + "#negocio", "@type": "AutoRepair", "name": "Frenoteca S.A.S.", "address": DIRECCION_LD, "telephone": TEL_LD}
+
+
 def jsonld():
     data = {
         "@context": "https://schema.org", "@type": "AutoRepair", "name": "Frenoteca S.A.S.",
@@ -562,9 +572,8 @@ def jsonld():
         "hasMap": MAPS, "priceRange": "$$",
         "knowsAbout": ["Frenos", "Pastillas de freno", "Discos de freno", "Campanas y zapatas", "Cilindros de freno", "Mangueras de freno", "Frenos para carros blindados"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": x["nombre"], "url": BASE + x["slug"] + "/"}} for x in TODOS],
-        "telephone": "+57 604 448 2194", "email": EMAIL,
-        "address": {"@type": "PostalAddress", "streetAddress": "Carrera 50 # 39-87", "addressLocality": "Medellín",
-                    "addressRegion": "Antioquia", "addressCountry": "CO"},
+        "telephone": TEL_LD, "email": EMAIL,
+        "address": DIRECCION_LD,
         "geo": {"@type": "GeoCoordinates", "latitude": 6.240469, "longitude": -75.571513},
         "openingHoursSpecification": [
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"},
@@ -795,7 +804,7 @@ def servicio(x):
         {"@type": "ListItem", "position": 2, "name": x["nombre"], "item": f'{BASE}{x["slug"]}/'}]})
     srv = ld({"@context": "https://schema.org", "@type": "Service", "name": f'{x["nombre"]} en Medellín', "serviceType": x["nombre"],
               "description": x["intro"], "url": f'{BASE}{x["slug"]}/', "areaServed": {"@type": "City", "name": "Medellín"},
-              "provider": {"@id": BASE + "#negocio", "@type": "AutoRepair", "name": "Frenoteca S.A.S."}})
+              "provider": negocio_ref()})
     desc = x.get("desc") or (x["intro"] if len(x["intro"]) <= 158 else x["intro"][:155].rsplit(" ", 1)[0] + "…")
     return documento(title=x["title"] if "Frenoteca" in x["title"] else f'{x["title"]} | Frenoteca', desc=desc, ruta=f'{x["slug"]}/',
                      css="sitio.css", body=body, a=a, og="og-sitio.jpg", body_class="sitio", extra_head=migas + srv + ld_faq(x["faq"]))
@@ -841,9 +850,14 @@ def guias_indice():
     migas = ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Frenos en Medellín", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": "Guías de frenos", "item": BASE + "guias/"}]})
+    blog = ld({"@context": "https://schema.org", "@type": "Blog", "name": "Guías de frenos", "url": BASE + "guias/", "inLanguage": "es-CO",
+               "datePublished": min(g["fecha"] for g in GUIAS), "dateModified": max(g.get("actualizado", g["fecha"]) for g in GUIAS),
+               "publisher": negocio_ref(),
+               "blogPost": [{"@type": "BlogPosting", "headline": g["titulo"], "description": g["desc"], "url": f'{BASE}guias/{g["slug"]}/',
+                             "datePublished": g["fecha"], "dateModified": g.get("actualizado", g["fecha"])} for g in GUIAS]})
     return documento(title="Guías de frenos en Medellín | Frenoteca",
                      desc="Guías de frenos de Frenoteca: cuándo cambiar pastillas y discos, señales de desgaste y cómo cuidar los frenos en Medellín.",
-                     ruta="guias/", css="sitio.css", body=body, a=a, og="og-sitio.jpg", body_class="sitio", extra_head=migas)
+                     ruta="guias/", css="sitio.css", body=body, a=a, og="og-sitio.jpg", body_class="sitio", extra_head=blog + migas)
 
 
 def cuerpo_html(bloques, s):
@@ -873,7 +887,7 @@ def guia(g):
       <a class="back" href="{s}guias/">{ic("arrow-l")} Todas las guías</a>
       <p class="eyebrow">{ic(g["icon"])} Guía de frenos · Medellín</p>
       <h1 class="svc-h1 guia-h1">{g["titulo"]}</h1>
-      <p class="guia-meta">{ic("calendar")} {fecha_txt(g["fecha"])} · {ic("clock")} {g["lectura"]} min de lectura · Por especialistas de Frenoteca</p>
+      <p class="guia-meta">{ic("calendar")} <time datetime="{g["fecha"]}">{fecha_txt(g["fecha"])}</time> · {ic("clock")} {g["lectura"]} min de lectura · Por especialistas de Frenoteca</p>
       <div class="guia-body">{cuerpo_html(g["cuerpo"], s)}</div>
       <div class="guia-cta">
         <p><strong>¿Dudas con tus frenos?</strong> Escríbenos y te asesoramos. Estamos en la Carrera 50 # 39-87, Medellín.</p>
@@ -895,7 +909,7 @@ def guia(g):
               "datePublished": g["fecha"], "dateModified": g.get("actualizado", g["fecha"]), "inLanguage": "es-CO", "mainEntityOfPage": url,
               "image": (ASSETS or BASE + "assets/") + "img/og-sitio.jpg",
               "author": {"@type": "Organization", "name": "Frenoteca S.A.S.", "url": BASE},
-              "publisher": {"@id": BASE + "#negocio", "@type": "AutoRepair", "name": "Frenoteca S.A.S."}})
+              "publisher": negocio_ref()})
     migas = ld({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Frenos en Medellín", "item": BASE},
         {"@type": "ListItem", "position": 2, "name": "Guías de frenos", "item": BASE + "guias/"},

@@ -103,9 +103,9 @@ GUIAS = [
     dict(
         slug="frenos-premium-o-genericos",
         titulo="Frenos premium o genéricos: ¿vale la pena?",
-        title="Frenos premium o genéricos: ¿vale la pena? | Frenos premium en Medellín",
+        title="Frenos premium o genéricos: ¿vale la pena? | Frenoteca",
         desc="Diferencias entre frenos premium (Brembo, Bosch, ATE) y genéricos: frenado, ruido, duración y cuándo conviene cada uno.",
-        icon="award", servicio="marcas", fecha="2026-10-16", lectura=3,
+        icon="award", servicio="marcas", fecha="2026-10-16", actualizado="2026-12-08", lectura=3,
         resumen="Qué cambia de verdad entre una marca premium como Brembo, Bosch o ATE y un repuesto genérico.",
         cuerpo=[
             ("p", "Dos pastillas pueden verse iguales y comportarse muy distinto. La diferencia está en los materiales, el control de calidad y las pruebas que hace cada fabricante."),
@@ -146,9 +146,9 @@ GUIAS = [
     dict(
         slug="frenos-para-carros-blindados",
         titulo="Frenos para carros blindados: qué cambia",
-        title="Frenos para carros blindados en Medellín: qué cambia y cada cuánto revisar",
+        title="Frenos para carros blindados: qué cambia y cuándo revisar",
         desc="Por qué los carros blindados gastan más los frenos, qué piezas revisar y cada cuánto hacerlo en Medellín.",
-        icon="shield", servicio="blindados", fecha="2026-10-16", lectura=3,
+        icon="shield", servicio="blindados", fecha="2026-10-16", actualizado="2026-12-08", lectura=3,
         resumen="El blindaje suma peso y eso exige más a los frenos. Qué revisar y con qué frecuencia.",
         cuerpo=[
             ("p", "Un carro blindado puede pesar bastante más que su versión original. Ese peso extra hace que los frenos trabajen más en cada frenada."),
