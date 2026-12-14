@@ -10,7 +10,7 @@ GUIAS = [
         titulo="¿Cada cuánto se cambian las pastillas de freno?",
         title="¿Cada cuánto cambiar pastillas de freno? 30.000 a 50.000 km",
         desc="Muchas pastillas de freno duran entre 30.000 y 50.000 km; con lomas y trancones, menos. Qué las gasta, cómo revisarlas y 4 señales para cambiarlas.",
-        icon="pad", servicio="pastillas", fecha="2026-10-16", actualizado="2026-11-24", lectura=6,
+        icon="pad", servicio="pastillas", fecha="2026-10-16", actualizado="2026-12-09", lectura=6,
         resumen="Cuánto duran, qué las desgasta más en una ciudad de lomas como Medellín y cómo saber que llegó el momento.",
         cuerpo=[
             ("tip", "<strong>Respuesta corta:</strong> como referencia general, muchas pastillas de freno se cambian entre los 30.000 y los 50.000 km. En Medellín, por las lomas y el tráfico, pueden durar menos. Revísalas en cada mantenimiento y cámbialas cuando les queden alrededor de 3 mm de material o aparezcan las señales de desgaste."),

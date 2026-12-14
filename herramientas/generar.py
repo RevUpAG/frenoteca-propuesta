@@ -27,6 +27,8 @@ DIR = "Carrera 50 # 39-87, Medellín, Antioquia"
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote("Frenoteca S.A.S Carrera 50 39-87 Medellín")
 WAZE = "https://www.waze.com/ul?ll=6.240469,-75.571513&navigate=yes"
 RESENAS = MAPS
+# Ficha de Google de Frenoteca: mismo CID del mapa incrustado (0x447979612f651610 en decimal)
+FICHA_GOOGLE = "https://www.google.com/maps?cid=4934108325075031568"
 MAPA_EMBED = ("https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1983.0881946436834!2d-75.571513!3d6.240469"
               "!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x447979612f651610!2sFRENOTECA%20S.A.S!5e0!3m2!1ses!2sco!4v1599831261457!5m2!1ses!2sco")
 
@@ -565,11 +567,12 @@ def negocio_ref():
 
 def jsonld():
     data = {
-        "@context": "https://schema.org", "@type": "AutoRepair", "name": "Frenoteca S.A.S.",
+        "@context": "https://schema.org", "@type": ["Organization", "AutoRepair"], "name": "Frenoteca S.A.S.",
         "@id": BASE + "#negocio", "url": BASE, "image": (ASSETS or BASE + "assets/") + "img/og-sitio.jpg", "logo": (ASSETS or BASE + "assets/") + "img/favicon-192.png",
         "description": "Taller y empresa de frenos en Medellín con más de 40 años: pastillas, discos, campanas, zapatas, cilindros y mangueras.",
         "areaServed": [{"@type": "City", "name": "Medellín"}],
         "hasMap": MAPS, "priceRange": "$$",
+        "sameAs": [FICHA_GOOGLE],
         "knowsAbout": ["Frenos", "Pastillas de freno", "Discos de freno", "Campanas y zapatas", "Cilindros de freno", "Mangueras de freno", "Frenos para carros blindados"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": x["nombre"], "url": BASE + x["slug"] + "/"}} for x in TODOS],
         "telephone": TEL_LD, "email": EMAIL,
