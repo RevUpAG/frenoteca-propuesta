@@ -36,7 +36,7 @@ Logo, color y fotos del cliente; nada se inventó.
 - Años de experiencia: «más de 40 años en el mercado», según el cliente.
 - Textos de señales, «qué incluye» y preguntas frecuentes de cada servicio: redactados por nosotros, a validar.
 - Las reseñas se enlazan a Google (4,6 ★ · 360); no se muestran textos de reseñas inventados.
-- El horario «abierto ahora» no contempla festivos.
+- Festivos: lista `FESTIVOS` en `assets/js/app.js` (aviso «abierto ahora» y cotizador). Cargar los del año siguiente cada diciembre, igual que en Google Business Profile.
 - Contacto: todas las llamadas van al fijo (604) 448 2194; el celular 312 833 4755 se usa solo para WhatsApp.
 - Horario: lunes a viernes 8:00 a. m. – 4:30 p. m. y sábados 8:00 a. m. – 1:00 p. m., jornada continua. No se reservan citas: se atiende en orden de llegada.
 - Tono: profesional y claro; posicionamiento premium; nunca hablar de precio bajo, «barato», «económico» ni «descuento».

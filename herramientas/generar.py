@@ -388,7 +388,7 @@ def horario_lista():
     return """<dl class="horario">
   <div><dt>Lunes a viernes</dt><dd>8:00 a. m. – 4:30 p. m.</dd></div>
   <div><dt>Sábado</dt><dd>8:00 a. m. – 1:00 p. m.</dd></div>
-  <div><dt>Domingo</dt><dd>Cerrado</dd></div>
+  <div><dt>Domingos y festivos</dt><dd>Cerrado</dd></div>
 </dl>"""
 
 
@@ -454,7 +454,7 @@ def cotizar(preseleccion=""):
       {paso(1, '<label for="f-nombre">¡Hola! ¿Cómo te llamas?</label>', '<input id="f-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required>')}
       {paso(2, '<label for="f-carro">¿Qué carro tienes?</label>', '<input id="f-carro" name="carro" placeholder="Marca, modelo y año. Ej.: Mazda 3, 2018" required>')}
       {paso(3, "¿Qué necesitas?", f'<div class="opciones" role="radiogroup" aria-label="Servicio">{opciones}</div>', ' data-auto')}
-      {paso(4, '<label for="f-fecha">¿Qué día piensas venir?</label>', '<input id="f-fecha" name="fecha" type="date" required><p class="wiz-nota">Lunes a viernes 8:00 a. m. – 4:30 p. m. · Sábados 8:00 a. m. – 1:00 p. m. · Domingos cerrado</p>')}
+      {paso(4, '<label for="f-fecha">¿Qué día piensas venir?</label>', '<input id="f-fecha" name="fecha" type="date" required><p class="wiz-nota">Lunes a viernes 8:00 a. m. – 4:30 p. m. · Sábados 8:00 a. m. – 1:00 p. m. · Domingos y festivos cerrado</p>')}
       {paso(5, "¿A qué hora más o menos?", f'<div class="opciones opciones-hora" role="radiogroup" aria-label="Hora">{horas}</div>', ' data-auto')}
       {paso(6, '<label for="f-nota">¿Algo más que debamos saber? <span class="opcional">(opcional)</span></label>', '<textarea id="f-nota" name="nota" rows="3" placeholder="Ej.: chilla al frenar"></textarea>')}
       {paso(7, "¡Listo! Revisa tu mensaje", '<div class="wiz-resumen"></div>')}
@@ -516,7 +516,7 @@ FAQ = [
     ("¿Cómo saber si mis frenos necesitan revisión?", "Ruidos al frenar, vibración en el pedal o en el timón, un pedal blando o una mayor distancia de frenado son señales para revisar el sistema cuanto antes."),
     ("¿Cómo puedo solicitar una cotización?", "Escríbenos por WhatsApp con la marca, el modelo y el año de tu carro."),
     ("¿Con qué marcas trabajan?", "Brembo, Bosch, Incolbestos, ATE, Fremax, Icer, repuestos originales Toyota y marcas importadas, en referencias originales y homologadas."),
-    ("¿Cuál es el horario de atención?", "Lunes a viernes de 8:00 a. m. a 4:30 p. m. y sábados de 8:00 a. m. a 1:00 p. m., en jornada continua."),
+    ("¿Cuál es el horario de atención?", "Lunes a viernes de 8:00 a. m. a 4:30 p. m. y sábados de 8:00 a. m. a 1:00 p. m., en jornada continua. Domingos y festivos cerrado."),
     ("¿Dónde están ubicados?", "En la Carrera 50 # 39-87, Medellín. Tenemos patio para recibir tu carro."),
     ("¿Hay un taller de frenos cerca de mí en Medellín?", "Estamos en la Carrera 50 # 39-87, en Medellín, cerca de ti y de fácil acceso desde cualquier barrio de la ciudad. Ábrenos en Google Maps o Waze y llega directo."),
     ("¿Manejan frenos premium en Medellín?", "Sí. Trabajamos con marcas premium como Brembo, Bosch y ATE, en referencias originales y homologadas, instaladas por especialistas con más de 40 años de experiencia. Escríbenos por WhatsApp y te asesoramos."),

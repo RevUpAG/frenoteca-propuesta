@@ -29,22 +29,27 @@
   }
 
   /* ---------- Horario: "abierto ahora" en hora de Medellín ---------- */
-  // ponytail: no contempla festivos; si hace falta, añadir una lista de fechas cerradas.
+  // Festivos de Colombia (cerrado), iguales a Google Business Profile. Cargar los del año siguiente cada diciembre.
+  const FESTIVOS = new Set(['2026-12-25', '2027-01-01', '2027-01-11', '2027-03-22', '2027-03-25', '2027-03-26', '2027-05-01',
+    '2027-05-10', '2027-05-31', '2027-06-07', '2027-07-05', '2027-07-12', '2027-07-20', '2027-08-07', '2027-08-16',
+    '2027-10-18', '2027-11-01', '2027-11-15', '2027-12-08', '2027-12-25']);
   const HORARIO = { 1: [480, 990], 2: [480, 990], 3: [480, 990], 4: [480, 990], 5: [480, 990], 6: [480, 780] }; // L-V 8:00-16:30, sáb 8:00-13:00
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const hora = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h > 12 ? h - 12 : h}:${mm} ${h < 12 ? 'a. m.' : 'p. m.'}`; };
-  const ahoraBogota = () => {
+  const isoBogota = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(d);
+  const ahoraBogota = (d = new Date()) => {
     const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
-      .formatToParts(new Date()).map((x) => [x.type, x.value]));
-    return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: +p.hour * 60 + +p.minute };
+      .formatToParts(d).map((x) => [x.type, x.value]));
+    return { dia: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: +p.hour * 60 + +p.minute, iso: isoBogota(d) };
   };
-  const estado = ({ dia, min }) => {
-    const hoy = HORARIO[dia];
+  const estado = ({ dia, min, iso }, ahora = new Date()) => {
+    const abre = (i) => FESTIVOS.has(isoBogota(new Date(ahora.getTime() + i * 864e5))) ? null : HORARIO[(dia + i) % 7]; // Colombia no tiene horario de verano
+    const hoy = abre(0), festivo = FESTIVOS.has(iso);
     if (hoy && min >= hoy[0] && min < hoy[1]) return { open: true, txt: `Abierto ahora · cierra a las ${hora(hoy[1])}` };
     if (hoy && min < hoy[0]) return { open: false, txt: `Cerrado · abre hoy a las ${hora(hoy[0])}` };
-    for (let i = 1; i <= 7; i++) {
-      const d = (dia + i) % 7;
-      if (HORARIO[d]) return { open: false, txt: `Cerrado · abre ${i === 1 ? 'mañana' : 'el ' + DIAS[d]} a las ${hora(HORARIO[d][0])}` };
+    for (let i = 1; i <= 14; i++) {
+      const h = abre(i);
+      if (h) return { open: false, txt: `${festivo ? 'Cerrado por festivo' : 'Cerrado'} · abre ${i === 1 ? 'mañana' : 'el ' + DIAS[(dia + i) % 7]} a las ${hora(h[0])}` };
     }
   };
   const e = estado(ahoraBogota());
@@ -110,6 +115,7 @@
       }
       if (p.contains(fecha)) {
         const m = diaDe(fecha.value) === 0 ? 'Los domingos está cerrado. Escoge de lunes a sábado.'
+          : FESTIVOS.has(fecha.value) ? 'Ese día es festivo y está cerrado. Escoge otro día.'
           : fecha.value < hoyISO ? 'Escoge hoy o un día después.' : '';
         if (m) { fecha.setAttribute('aria-invalid', 'true'); err.textContent = m; fecha.focus(); return false; }
         filtrarHoras();
