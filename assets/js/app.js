@@ -30,7 +30,7 @@
 
   /* ---------- Horario: "abierto ahora" en hora de Medellín ---------- */
   // ponytail: no contempla festivos; si hace falta, añadir una lista de fechas cerradas.
-  const HORARIO = { 1: [480, 1020], 2: [480, 1020], 3: [480, 1020], 4: [480, 1020], 5: [480, 1020], 6: [480, 780] }; // L-V 8:00-17:00, sáb 8:00-13:00
+  const HORARIO = { 1: [480, 990], 2: [480, 990], 3: [480, 990], 4: [480, 990], 5: [480, 990], 6: [480, 780] }; // L-V 8:00-16:30, sáb 8:00-13:00
   const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
   const hora = (m) => { const h = Math.floor(m / 60), mm = String(m % 60).padStart(2, '0'); return `${h > 12 ? h - 12 : h}:${mm} ${h < 12 ? 'a. m.' : 'p. m.'}`; };
   const ahoraBogota = () => {

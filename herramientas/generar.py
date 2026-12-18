@@ -65,13 +65,13 @@ SERVICIOS = [
                      "<strong>Circuito hidráulico:</strong> buscamos fugas en <a href=\"{s}cilindros/\">cilindros</a> y <a href=\"{s}mangueras/\">mangueras</a> y revisamos el nivel y el estado del líquido.",
                      "<strong>Prueba del pedal:</strong> comprobamos que el pedal esté firme y que el carro frene parejo, sin irse hacia un lado."]),
              ("h2", "Revisión de frenos cerca de ti, sin cita"),
-             ("p", "No necesitas reservar: llega a la Carrera 50 # 39-87, en La Candelaria, de lunes a viernes de 8:00 a. m. a 5:00 p. m. o los sábados de 8:00 a. m. a 1:00 p. m. Tenemos sala de espera mientras revisamos tu carro. Si quieres, escríbenos antes por WhatsApp con la marca, el modelo y el año."),
+             ("p", "No necesitas reservar: llega a la Carrera 50 # 39-87, en La Candelaria, de lunes a viernes de 8:00 a. m. a 4:30 p. m. o los sábados de 8:00 a. m. a 1:00 p. m. Tenemos sala de espera mientras revisamos tu carro. Si quieres, escríbenos antes por WhatsApp con la marca, el modelo y el año."),
              ("h2", "¿Cada cuánto revisar los frenos?"),
              ("p", "Como referencia, en cada mantenimiento del carro o cada 10.000 km, y siempre que notes una de las señales de arriba. Si manejas mucho en las lomas de Medellín, en tráfico pesado o tienes un <a href=\"{s}blindados/\">carro blindado</a>, conviene revisarlos con más frecuencia. Lee también <a href=\"{s}guias/senales-de-frenos-desgastados/\">7 señales de que tus frenos necesitan revisión</a>."),
              ("tip", "Si después de la revisión tu carro necesita cambio de pastillas o discos, en la mayoría de los casos queda listo el mismo día. Mira la <a href=\"{s}reparacion-de-frenos/\">reparación y cambio de frenos</a>."),
          ],
          faq=[("¿La revisión de frenos tiene costo?", "No. En Frenoteca la revisión de frenos es sin costo, cambies o no alguna pieza."),
-              ("¿Necesito cita para la revisión de frenos?", "No. Te atendemos en orden de llegada, de lunes a viernes de 8:00 a. m. a 5:00 p. m. y los sábados de 8:00 a. m. a 1:00 p. m."),
+              ("¿Necesito cita para la revisión de frenos?", "No. Te atendemos en orden de llegada, de lunes a viernes de 8:00 a. m. a 4:30 p. m. y los sábados de 8:00 a. m. a 1:00 p. m."),
               ("¿Qué revisan en los frenos?", "Pastillas, discos, campanas y zapatas, cilindros, mangueras, líquido de frenos y el funcionamiento del pedal y del freno de mano."),
               ("¿Dónde hay un taller de revisión de frenos cerca de mí en Medellín?", "Frenoteca está en la Carrera 50 # 39-87, La Candelaria, Medellín, de fácil acceso desde cualquier barrio de la ciudad.")]),
     dict(slug="reparacion-de-frenos", nombre="Reparación de frenos", msg="una reparación de frenos", code="REP", img="reparacion-de-frenos", icon="wrench",
@@ -381,12 +381,12 @@ def cabecera(s, a, activo=""):
 
 
 def estado_horario():
-    return '<p class="abierto" data-abierto><span class="dot"></span><span data-abierto-txt>Lunes a viernes 8:00 a. m. – 5:00 p. m.</span></p>'
+    return '<p class="abierto" data-abierto><span class="dot"></span><span data-abierto-txt>Lunes a viernes 8:00 a. m. – 4:30 p. m.</span></p>'
 
 
 def horario_lista():
     return """<dl class="horario">
-  <div><dt>Lunes a viernes</dt><dd>8:00 a. m. – 5:00 p. m.</dd></div>
+  <div><dt>Lunes a viernes</dt><dd>8:00 a. m. – 4:30 p. m.</dd></div>
   <div><dt>Sábado</dt><dd>8:00 a. m. – 1:00 p. m.</dd></div>
   <div><dt>Domingo</dt><dd>Cerrado</dd></div>
 </dl>"""
@@ -422,6 +422,8 @@ def visitenos(a, compacto=False):
 def franja_txt(h):
     """Franja de una hora para la agenda: 8 → «8 – 9 a. m.»; 11 → «11 a. m. – 12 m.»."""
     f = lambda x: "12 m." if x == 12 else (f"{x} a. m." if x < 12 else f"{x - 12} p. m.")
+    if h == 16:
+        return "4 – 4:30 p. m."  # cierre L-V 4:30 p. m.
     a, b = f(h), f(h + 1)
     return f"{a.split(' ')[0]} – {b}" if a[-5:] == b[-5:] and h + 1 != 12 else f"{a} – {b}"
 
@@ -452,7 +454,7 @@ def cotizar(preseleccion=""):
       {paso(1, '<label for="f-nombre">¡Hola! ¿Cómo te llamas?</label>', '<input id="f-nombre" name="nombre" autocomplete="name" placeholder="Tu nombre" required>')}
       {paso(2, '<label for="f-carro">¿Qué carro tienes?</label>', '<input id="f-carro" name="carro" placeholder="Marca, modelo y año. Ej.: Mazda 3, 2018" required>')}
       {paso(3, "¿Qué necesitas?", f'<div class="opciones" role="radiogroup" aria-label="Servicio">{opciones}</div>', ' data-auto')}
-      {paso(4, '<label for="f-fecha">¿Qué día piensas venir?</label>', '<input id="f-fecha" name="fecha" type="date" required><p class="wiz-nota">Lunes a viernes 8:00 a. m. – 5:00 p. m. · Sábados 8:00 a. m. – 1:00 p. m. · Domingos cerrado</p>')}
+      {paso(4, '<label for="f-fecha">¿Qué día piensas venir?</label>', '<input id="f-fecha" name="fecha" type="date" required><p class="wiz-nota">Lunes a viernes 8:00 a. m. – 4:30 p. m. · Sábados 8:00 a. m. – 1:00 p. m. · Domingos cerrado</p>')}
       {paso(5, "¿A qué hora más o menos?", f'<div class="opciones opciones-hora" role="radiogroup" aria-label="Hora">{horas}</div>', ' data-auto')}
       {paso(6, '<label for="f-nota">¿Algo más que debamos saber? <span class="opcional">(opcional)</span></label>', '<textarea id="f-nota" name="nota" rows="3" placeholder="Ej.: chilla al frenar"></textarea>')}
       {paso(7, "¡Listo! Revisa tu mensaje", '<div class="wiz-resumen"></div>')}
@@ -514,7 +516,7 @@ FAQ = [
     ("¿Cómo saber si mis frenos necesitan revisión?", "Ruidos al frenar, vibración en el pedal o en el timón, un pedal blando o una mayor distancia de frenado son señales para revisar el sistema cuanto antes."),
     ("¿Cómo puedo solicitar una cotización?", "Escríbenos por WhatsApp con la marca, el modelo y el año de tu carro."),
     ("¿Con qué marcas trabajan?", "Brembo, Bosch, Incolbestos, ATE, Fremax, Icer, repuestos originales Toyota y marcas importadas, en referencias originales y homologadas."),
-    ("¿Cuál es el horario de atención?", "Lunes a viernes de 8:00 a. m. a 5:00 p. m. y sábados de 8:00 a. m. a 1:00 p. m., en jornada continua."),
+    ("¿Cuál es el horario de atención?", "Lunes a viernes de 8:00 a. m. a 4:30 p. m. y sábados de 8:00 a. m. a 1:00 p. m., en jornada continua."),
     ("¿Dónde están ubicados?", "En la Carrera 50 # 39-87, Medellín. Tenemos patio para recibir tu carro."),
     ("¿Hay un taller de frenos cerca de mí en Medellín?", "Estamos en la Carrera 50 # 39-87, en Medellín, cerca de ti y de fácil acceso desde cualquier barrio de la ciudad. Ábrenos en Google Maps o Waze y llega directo."),
     ("¿Manejan frenos premium en Medellín?", "Sí. Trabajamos con marcas premium como Brembo, Bosch y ATE, en referencias originales y homologadas, instaladas por especialistas con más de 40 años de experiencia. Escríbenos por WhatsApp y te asesoramos."),
@@ -579,7 +581,7 @@ def jsonld():
         "address": DIRECCION_LD,
         "geo": {"@type": "GeoCoordinates", "latitude": 6.240469, "longitude": -75.571513},
         "openingHoursSpecification": [
-            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "17:00"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "16:30"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "13:00"}],
         "brand": [{"@type": "Brand", "name": m} for m in ["Brembo", "Bosch", "Incolbestos", "ATE", "Fremax", "Icer", "Toyota"]],
     }
